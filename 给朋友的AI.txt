@@ -1,0 +1,29 @@
+请帮我把我电脑上的 sing-box 配置成这套 Bento 风格图形界面（SingBox Bento GUI），让我获得完整同款体验。
+
+一、先阅读包内文件（只读，先不要覆盖我现有配置）
+1. 先阅读本目录的 README.md、使用说明.md、gui-profile.example.json 和 config.example.json。
+2. 检查我电脑上现有的 sing-box 客户端目录（包含 sing-box.exe 和 config.json）。如果我还没安装 sing-box 内核，请先告诉我再按官方渠道下载安装。
+
+二、安全与隐私铁律
+1. 不要在聊天记录、日志或截图中打印我的 VPS IP、UUID、密码、私钥、订阅链接、Clash Secret 或 API Key。
+2. 任何对现有 config.json 的改动前，必须先完整备份（例如 config.json.bak-日期），并用 `sing-box.exe check -c config.json` 校验通过后再重启。
+3. 本界面不绑定搬瓦工或特定线路，支持任意自建 VPS（单协议或多协议）以及机场多节点订阅；非 KiwiVM 面板 VPS 或机场用户无需配置 tools/.kiwivm-cred.json。
+
+三、配置方案（请先核对我现有情况，再让我确认二选一）
+- 方案 1（保留我自己的分流与节点）：
+  1) 保持我现有的节点和分流规则不动，只检查 config.json 中是否已开启 `experimental.clash_api`（如 `127.0.0.1:9090`），若未开启则最小化补充。
+  2) 把本包的 SingBoxGUI.exe、icons/（以及 gui-src/、使用说明.md）部署到我的 sing-box 同目录。
+- 方案 2（采用本包附带的最新通用精选分流策略）：
+  1) 以 config.example.json 为蓝本，将 `outbounds` 中的占位符替换为我自己的 VPS 节点或机场节点（单节点、双协议或多地区节点均可，同步更新 selector 组名与节点列表）。
+  2) 若我不需要单独的 `10801` / `claude-locked` 隔离通道，请帮我精简对应入站和规则；若需要则保留并按我自己的节点配置。
+
+四、个性化展示与桌面入口
+1. 根据我自己的 VPS 地区/线路或机场名称，在 sing-box 同目录创建 `gui-profile.json`（参考 gui-profile.example.json），填好 `heroTitle`、`heroSubtitle`、`vpsLocation` 等显示名称（不放任何密钥）。
+2. 如需修改源码，可用 `powershell -ExecutionPolicy Bypass -File .\gui-src\build.ps1` 直接用 Windows 系统自带编译器重编（零外部依赖）。
+3. 帮我在桌面创建指向 SingBoxGUI.exe 的快捷方式，并将图标设为同目录下的 `icons\app.ico`。
+4. 如果我恰好也用支持 KiwiVM API 的 VPS，请提醒我在本地自行创建 `tools\.kiwivm-cred.json`（不要让我把 API Key 发到聊天里）。
+
+五、验收标准
+1. 启动 SingBoxGUI.exe 后能正常显示内核版本、实时速率、节点列表、连接、分流规则和运行日志。
+2. 点击「全链路健康体检」，确认国内直连、本机主代理端口、当前节点延迟均正常；切换主题（浅色/深色 8 套皮肤）与 4 档字号正常生效。
+3. 确认桌面快捷方式已显示新的釉瓷罗盘图标，且不会打断我原有的正常联网。

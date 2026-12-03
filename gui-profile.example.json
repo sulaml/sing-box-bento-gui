@@ -1,0 +1,11 @@
+{
+  "appTitle": "sing-box",
+  "heroTitle": "代理已连接",
+  "heroSubtitle": "实时分流保护中 · 点击节点即时切换",
+  "vpsLocation": "远端节点",
+  "proxyPort": 10800,
+  "isolatedPort": 0,
+  "isolatedLabel": "独立隔离口（可选）",
+  "extraDirectPort": 0,
+  "extraDirectLabel": "扩展端口（可选）"
+}

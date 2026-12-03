@@ -1,0 +1,18 @@
+# Personal / runtime configs & secrets (never commit!)
+config.json
+config.json.bak*
+config.json.gui-backup
+.clash-secret
+gui-profile.json
+tools/.kiwivm-cred.json
+private-subscriptions/
+rule-set/
+
+# Runtime artifacts & binaries
+*.log
+*.db
+*.exe
+*.dll
+*.zip
+*.png.tmp
+gui-src/icon-preview.png

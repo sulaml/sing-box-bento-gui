@@ -1,0 +1,962 @@
+{
+  "log": {
+    "level": "warn",
+    "output": "sing-box.log",
+    "timestamp": true
+  },
+  "http_clients": [
+    {
+      "tag": "proxy-dl",
+      "detour": "proxy"
+    }
+  ],
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "path": "cache.db",
+      "store_fakeip": true
+    },
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090",
+      "secret": ""
+    }
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "dns_cn",
+        "server": "223.5.5.5"
+      },
+      {
+        "type": "https",
+        "tag": "dns_cloud",
+        "server": "1.1.1.1",
+        "detour": "proxy"
+      },
+      {
+        "type": "fakeip",
+        "tag": "dns_fake",
+        "inet4_range": "198.18.0.0/15"
+      },
+      {
+        "type": "https",
+        "tag": "dns_claude_locked",
+        "server": "1.1.1.1",
+        "detour": "claude-locked"
+      }
+    ],
+    "rules": [
+      {
+        "query_type": [
+          "AAAA"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "domain_suffix": [
+          "anthropic.com",
+          "claude.ai",
+          "claude.com",
+          "claude.app",
+          "claudeusercontent.com",
+          "claudemcpcontent.com"
+        ],
+        "server": "dns_claude_locked"
+      },
+      {
+        "domain": [
+          "http-intake.logs.us5.datadoghq.com",
+          "browser-intake-us5-datadoghq.com"
+        ],
+        "server": "dns_claude_locked"
+      },
+      {
+        "rule_set": [
+          "geosite-private"
+        ],
+        "server": "dns_cn"
+      },
+      {
+        "domain": [
+          "dns.alidns.com",
+          "doh.pub",
+          "resolvers-cn.httpdns.aliyuncs.com",
+          "captive.apple.com",
+          "courier.push.apple.com",
+          "time.apple.com",
+          "time.asia.apple.com",
+          "cn.pool.ntp.org",
+          "szlong.weixin.qq.com",
+          "szextshort.weixin.qq.com",
+          "szminorshort.weixin.qq.com",
+          "szshort.weixin.qq.com",
+          "dns.weixin.qq.com",
+          "dns.weixin.qq.com.cn",
+          "paydns.weixin.qq.com",
+          "open.weixin.qq.com",
+          "apd-pcdnwxlogin.teg.tencent-cloud.net",
+          "btrace.qq.com",
+          "dldir1.qq.com",
+          "weixin110.qq.com",
+          "amdc.alipay.com",
+          "mobilegw-sibling.alipay.com",
+          "qr.alipay.com",
+          "cdn.ynuf.aliapp.org",
+          "sis.jpush.io",
+          "dp.im.weibo.cn",
+          "s1.d.meituan.net",
+          "p2.d.meituan.net",
+          "www.chengzijianzhan.com",
+          "account-cn.alibabacloud.com",
+          "api.alibabacloud.com",
+          "cn.alibabacloud.com",
+          "status.alibabacloud.com",
+          "cn.bing.com",
+          "bj1.api.bing.com",
+          "r.bing.com",
+          "th.bing.com"
+        ],
+        "domain_suffix": [
+          "push.apple.com",
+          "weixin.qq.com",
+          "wx.qq.com",
+          "wechat.com",
+          "wechatpay.cn",
+          "wechatpay.com",
+          "wechatos.net",
+          "wechatlegal.net",
+          "servicewechat.com",
+          "weixinbridge.com",
+          "weixinsxy.com",
+          "wxgateway.com",
+          "tenpay.com",
+          "d.meituan.net",
+          "alicloud.com",
+          "hsbc.com.cn",
+          "hsbcinsurance.com.cn",
+          "hsbcqh.com.cn",
+          "zoom.com.cn"
+        ],
+        "server": "dns_cn"
+      },
+      {
+        "domain_suffix": [
+          "riotgames.com",
+          "riotcdn.net",
+          "pvp.net",
+          "leagueoflegends.com"
+        ],
+        "server": "dns_cn"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "domain": [
+          "cdn.openaimerge.com",
+          "cdn.workos.com",
+          "forwarder.workos.com",
+          "frontend-apps-multi-region.workos.com",
+          "images.workoscdn.com",
+          "rum.browser-intake-datadoghq.com",
+          "setup.workos.com",
+          "weblb-wg.gslb.spotify.com",
+          "c.paypal.com",
+          "t.paypal.com"
+        ],
+        "domain_suffix": [
+          "ct.sendgrid.net",
+          "open.spotify.com",
+          "siftscience.com"
+        ],
+        "server": "dns_fake"
+      },
+      {
+        "domain": [
+          "cdn.openaimerge.com",
+          "cdn.workos.com",
+          "forwarder.workos.com",
+          "frontend-apps-multi-region.workos.com",
+          "images.workoscdn.com",
+          "rum.browser-intake-datadoghq.com",
+          "setup.workos.com",
+          "weblb-wg.gslb.spotify.com",
+          "c.paypal.com",
+          "t.paypal.com"
+        ],
+        "domain_suffix": [
+          "ct.sendgrid.net",
+          "open.spotify.com",
+          "siftscience.com"
+        ],
+        "server": "dns_cloud"
+      },
+      {
+        "rule_set": [
+          "geosite-category-ads-all"
+        ],
+        "action": "predefined",
+        "rcode": "NXDOMAIN"
+      },
+      {
+        "rule_set": [
+          "geosite-apple@cn",
+          "geosite-icloud",
+          "geosite-microsoft@cn",
+          "geosite-steam@cn"
+        ],
+        "server": "dns_cn"
+      },
+      {
+        "rule_set": [
+          "geosite-spotify"
+        ],
+        "server": "dns_cn"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": [
+          "geosite-telegram",
+          "geosite-openai",
+          "geosite-category-ai-chat-!cn",
+          "geosite-category-ai-!cn",
+          "geosite-github",
+          "geosite-youtube",
+          "geosite-netflix",
+          "geosite-discord",
+          "geosite-twitter",
+          "geosite-instagram",
+          "geosite-category-social-media-!cn",
+          "geosite-steam",
+          "geosite-google",
+          "geosite-microsoft",
+          "geosite-apple"
+        ],
+        "server": "dns_fake"
+      },
+      {
+        "rule_set": [
+          "geosite-telegram",
+          "geosite-openai",
+          "geosite-category-ai-chat-!cn",
+          "geosite-category-ai-!cn",
+          "geosite-github",
+          "geosite-youtube",
+          "geosite-netflix",
+          "geosite-discord",
+          "geosite-twitter",
+          "geosite-instagram",
+          "geosite-category-social-media-!cn",
+          "geosite-steam",
+          "geosite-google",
+          "geosite-microsoft",
+          "geosite-apple"
+        ],
+        "server": "dns_cloud"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geosite-geolocation-cn"
+        ],
+        "server": "dns_cn"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": [
+          "geosite-geolocation-!cn"
+        ],
+        "server": "dns_fake"
+      },
+      {
+        "rule_set": [
+          "geosite-geolocation-!cn"
+        ],
+        "server": "dns_cloud"
+      },
+      {
+        "action": "evaluate",
+        "server": "dns_cn",
+        "timeout": "2s"
+      },
+      {
+        "match_response": true,
+        "rule_set": [
+          "geoip-cn"
+        ],
+        "action": "respond"
+      }
+    ],
+    "final": "dns_cloud",
+    "strategy": "ipv4_only"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox_tun",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "mtu": 1500,
+      "auto_route": true,
+      "strict_route": false,
+      "stack": "mixed",
+      "route_exclude_address": [
+        "192.168.0.0/16",
+        "127.0.0.0/8",
+        "172.16.0.0/12",
+        "10.0.0.0/8",
+        "100.64.0.0/10",
+        "169.254.0.0/16",
+        "224.0.0.0/4"
+      ]
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 10800
+    },
+    {
+      "listen_port": 10801,
+      "listen": "127.0.0.1",
+      "tag": "claude-in",
+      "type": "mixed"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "proxy",
+      "outbounds": [
+        "REALITY",
+        "Hysteria2"
+      ],
+      "default": "REALITY"
+    },
+    {
+      "type": "vless",
+      "tag": "REALITY",
+      "server": "<YOUR_VPS_IP_OR_DOMAIN>",
+      "server_port": 443,
+      "tcp_keep_alive": "45s",
+      "tcp_keep_alive_interval": "15s",
+      "uuid": "<YOUR_VLESS_UUID>",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "<YOUR_REALITY_PUBLIC_KEY>",
+          "short_id": "<YOUR_REALITY_SHORT_ID>"
+        }
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "Hysteria2",
+      "server": "<YOUR_VPS_IP_OR_DOMAIN>",
+      "server_port": 8443,
+      "password": "<YOUR_HYSTERIA2_PASSWORD>",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ],
+        "certificate_public_key_sha256": [
+          "xnZhzyq9ikNeZJlcUrfQ2Cfnim1HKlLHU1FnKZV6gNM="
+        ]
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": {
+        "server": "dns_cn",
+        "strategy": "ipv4_only"
+      }
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "interrupt_exist_connections": true,
+      "default": "REALITY",
+      "outbounds": [
+        "REALITY",
+        "Hysteria2"
+      ],
+      "tag": "claude-locked",
+      "type": "selector"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "action": "hijack-dns",
+        "protocol": "dns"
+      },
+      {
+        "ip_version": 6,
+        "action": "reject"
+      },
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "inbound": [
+              "claude-in"
+            ]
+          },
+          {
+            "rules": [
+              {
+                "process_name": [
+                  "claude.exe",
+                  "github-mcp-server.exe",
+                  "chrome-native-host.exe",
+                  "claude-ssh-proxy.exe",
+                  "claude-ssh-broker.exe",
+                  "cowork-svc.exe"
+                ]
+              },
+              {
+                "process_path_regex": [
+                  "(?i)^C:\\\\Program Files\\\\WindowsApps\\\\Claude_[^\\\\]+\\\\",
+                  "(?i)^C:\\\\Users\\\\[^\\\\]+\\\\AppData\\\\Roaming\\\\Claude\\\\claude-code\\\\"
+                ]
+              }
+            ],
+            "mode": "or",
+            "type": "logical"
+          },
+          {
+            "domain_suffix": [
+              "anthropic.com",
+              "claude.ai",
+              "claude.com",
+              "claude.app",
+              "claudeusercontent.com",
+              "claudemcpcontent.com"
+            ]
+          },
+          {
+            "domain": [
+              "http-intake.logs.us5.datadoghq.com",
+              "browser-intake-us5-datadoghq.com"
+            ]
+          }
+        ],
+        "action": "resolve",
+        "server": "dns_claude_locked",
+        "strategy": "ipv4_only"
+      },
+      {
+        "action": "route",
+        "outbound": "claude-locked",
+        "inbound": [
+          "claude-in"
+        ]
+      },
+      {
+        "action": "route",
+        "rules": [
+          {
+            "process_name": [
+              "claude.exe",
+              "github-mcp-server.exe",
+              "chrome-native-host.exe",
+              "claude-ssh-proxy.exe",
+              "claude-ssh-broker.exe",
+              "cowork-svc.exe"
+            ]
+          },
+          {
+            "process_path_regex": [
+              "(?i)^C:\\\\Program Files\\\\WindowsApps\\\\Claude_[^\\\\]+\\\\",
+              "(?i)^C:\\\\Users\\\\[^\\\\]+\\\\AppData\\\\Roaming\\\\Claude\\\\claude-code\\\\"
+            ]
+          }
+        ],
+        "mode": "or",
+        "outbound": "claude-locked",
+        "type": "logical"
+      },
+      {
+        "action": "route",
+        "outbound": "claude-locked",
+        "domain_suffix": [
+          "anthropic.com",
+          "claude.ai",
+          "claude.com",
+          "claude.app",
+          "claudeusercontent.com",
+          "claudemcpcontent.com"
+        ]
+      },
+      {
+        "action": "route",
+        "domain": [
+          "http-intake.logs.us5.datadoghq.com",
+          "browser-intake-us5-datadoghq.com"
+        ],
+        "outbound": "claude-locked"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      },
+      {
+        "ip_cidr": [
+          "100.64.0.0/10",
+          "224.0.0.0/4",
+          "239.255.255.250/32"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "geosite-private"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "dns.alidns.com",
+          "doh.pub",
+          "resolvers-cn.httpdns.aliyuncs.com",
+          "captive.apple.com",
+          "courier.push.apple.com",
+          "time.apple.com",
+          "time.asia.apple.com",
+          "cn.pool.ntp.org"
+        ],
+        "domain_suffix": [
+          "push.apple.com"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "szlong.weixin.qq.com",
+          "szextshort.weixin.qq.com",
+          "szminorshort.weixin.qq.com",
+          "szshort.weixin.qq.com",
+          "dns.weixin.qq.com",
+          "dns.weixin.qq.com.cn",
+          "paydns.weixin.qq.com",
+          "open.weixin.qq.com",
+          "apd-pcdnwxlogin.teg.tencent-cloud.net",
+          "btrace.qq.com",
+          "dldir1.qq.com",
+          "weixin110.qq.com",
+          "amdc.alipay.com",
+          "mobilegw-sibling.alipay.com",
+          "qr.alipay.com",
+          "cdn.ynuf.aliapp.org",
+          "sis.jpush.io",
+          "dp.im.weibo.cn",
+          "s1.d.meituan.net",
+          "p2.d.meituan.net",
+          "www.chengzijianzhan.com",
+          "account-cn.alibabacloud.com",
+          "api.alibabacloud.com",
+          "cn.alibabacloud.com",
+          "status.alibabacloud.com",
+          "cn.bing.com",
+          "bj1.api.bing.com",
+          "r.bing.com",
+          "th.bing.com"
+        ],
+        "domain_suffix": [
+          "weixin.qq.com",
+          "wx.qq.com",
+          "wechat.com",
+          "wechatpay.cn",
+          "wechatpay.com",
+          "wechatos.net",
+          "wechatlegal.net",
+          "servicewechat.com",
+          "weixinbridge.com",
+          "weixinsxy.com",
+          "wxgateway.com",
+          "tenpay.com",
+          "d.meituan.net",
+          "alicloud.com",
+          "hsbc.com.cn",
+          "hsbcinsurance.com.cn",
+          "hsbcqh.com.cn",
+          "zoom.com.cn",
+          "riotgames.com",
+          "riotcdn.net",
+          "pvp.net",
+          "leagueoflegends.com"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "cdn.openaimerge.com",
+          "cdn.workos.com",
+          "forwarder.workos.com",
+          "frontend-apps-multi-region.workos.com",
+          "images.workoscdn.com",
+          "rum.browser-intake-datadoghq.com",
+          "setup.workos.com",
+          "weblb-wg.gslb.spotify.com",
+          "c.paypal.com",
+          "t.paypal.com"
+        ],
+        "domain_suffix": [
+          "ct.sendgrid.net",
+          "open.spotify.com",
+          "siftscience.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "rule_set": [
+          "geosite-category-ads-all"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "geosite-apple@cn",
+          "geosite-icloud",
+          "geosite-microsoft@cn",
+          "geosite-steam@cn"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "network": [
+          "udp"
+        ],
+        "port": [
+          443
+        ],
+        "rule_set": [
+          "geosite-geolocation-!cn"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "geosite-spotify"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "geosite-telegram",
+          "geosite-openai",
+          "geosite-category-ai-chat-!cn",
+          "geosite-category-ai-!cn",
+          "geosite-github",
+          "geosite-youtube",
+          "geosite-netflix",
+          "geosite-discord",
+          "geosite-twitter",
+          "geosite-instagram",
+          "geosite-category-social-media-!cn",
+          "geosite-steam",
+          "geosite-google",
+          "geosite-microsoft",
+          "geosite-apple"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geosite-geolocation-cn"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "geosite-geolocation-!cn"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "rule_set": [
+          "geoip-cn"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "network": [
+          "udp"
+        ],
+        "port": [
+          443
+        ],
+        "action": "reject"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "geosite-private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-private.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-private.srs"
+      },
+      {
+        "tag": "geosite-geolocation-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-!cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-geolocation-!cn.srs"
+      },
+      {
+        "tag": "geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-cn.srs"
+      },
+      {
+        "tag": "geosite-geolocation-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-geolocation-cn.srs"
+      },
+      {
+        "tag": "geosite-category-ads-all",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ads-all.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-category-ads-all.srs"
+      },
+      {
+        "tag": "geosite-telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-telegram.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-telegram.srs"
+      },
+      {
+        "tag": "geosite-openai",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-openai.srs"
+      },
+      {
+        "tag": "geosite-category-ai-chat-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ai-chat-!cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-category-ai-chat-!cn.srs"
+      },
+      {
+        "tag": "geosite-category-ai-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ai-!cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-category-ai-!cn.srs"
+      },
+      {
+        "tag": "geosite-github",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-github.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-github.srs"
+      },
+      {
+        "tag": "geosite-youtube",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-youtube.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-youtube.srs"
+      },
+      {
+        "tag": "geosite-netflix",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-netflix.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-netflix.srs"
+      },
+      {
+        "tag": "geosite-spotify",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-spotify.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-spotify.srs"
+      },
+      {
+        "tag": "geosite-discord",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-discord.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-discord.srs"
+      },
+      {
+        "tag": "geosite-twitter",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-twitter.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-twitter.srs"
+      },
+      {
+        "tag": "geosite-instagram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-instagram.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-instagram.srs"
+      },
+      {
+        "tag": "geosite-category-social-media-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-social-media-!cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-category-social-media-!cn.srs"
+      },
+      {
+        "tag": "geosite-steam",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-steam.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-steam.srs"
+      },
+      {
+        "tag": "geosite-google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-google.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-google.srs"
+      },
+      {
+        "tag": "geosite-microsoft",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-microsoft.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-microsoft.srs"
+      },
+      {
+        "tag": "geosite-apple",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-apple.srs"
+      },
+      {
+        "tag": "geosite-icloud",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-icloud.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-icloud.srs"
+      },
+      {
+        "tag": "geosite-microsoft@cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-microsoft@cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-microsoft@cn.srs"
+      },
+      {
+        "tag": "geosite-apple@cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple@cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-apple@cn.srs"
+      },
+      {
+        "tag": "geosite-steam@cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-steam@cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geosite-steam@cn.srs"
+      },
+      {
+        "tag": "geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "http_client": "proxy-dl",
+        "update_interval": "1d",
+        "initial_path": "rule-set/geoip-cn.srs"
+      }
+    ],
+    "final": "proxy",
+    "default_domain_resolver": "dns_cn",
+    "auto_detect_interface": true
+  }
+}
